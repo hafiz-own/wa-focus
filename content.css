@@ -1,0 +1,74 @@
+/* data-wa-focus-stage is present only while hidden: 1 = chat list, 2 = chat list and icon rail. */
+html[data-wa-focus-stage] [data-testid="wa-web-main-screen"] > div > div:has(> #side),
+html[data-wa-focus-stage] [data-testid="drawer-left"], /* Archived and Locked chats panels */
+html[data-wa-focus-stage="2"] [data-testid="wa-web-main-screen"] > div > header[data-tab="2"] {
+  display: none !important;
+}
+
+/* Welcome screen: Send document (it has a file input beside it) and Ask Meta AI (its logo's id). */
+html[data-wa-focus-stage] div:has(> input) > div > span > button[data-tab="8"],
+html[data-wa-focus-stage] button[data-tab="8"]:has([id^="WDSIconWdsIcLogoMetaAi"]) {
+  display: none !important;
+}
+
+/* The chat pane and the divider overlay take the freed space. */
+/* The trailing :is() is for speed: without it, "+ div" restyles ordinary message and chat lists. */
+html[data-wa-focus-stage] [data-testid="wa-web-main-screen"] > div > div:has(> #side) + div:is([data-testid="wa-web-main-screen"] > div > div),
+html[data-wa-focus-stage] [data-testid="drawer-middle"] {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  border-inline-start-width: 0 !important;
+}
+
+/* Small and pop-up windows: drop the fixed minimum sizes around and inside the pane. */
+html[data-wa-focus-stage] #app,
+html[data-wa-focus-stage] #app > div,
+html[data-wa-focus-stage] #app > div > div,
+html[data-wa-focus-stage] [data-testid="wa-web-main-screen"],
+html[data-wa-focus-stage] [data-testid="wa-web-main-screen"] > div,
+html[data-wa-focus-stage] [data-testid="wa-web-main-screen"] > div > div:has(> #side) + div:is([data-testid="wa-web-main-screen"] > div > div),
+html[data-wa-focus-stage] [data-testid="wa-web-main-screen"] > div > div:has(> #side) + div:is([data-testid="wa-web-main-screen"] > div > div) > * {
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+/* WhatsApp places the emoji / GIF / sticker menu as if the chat list were there. Keep it on screen.
+   shortcut: left-to-right only, with WhatsApp's observed 560px width and 63px rail. */
+html[data-wa-focus-stage] #expressions-panel-container {
+  --wa-focus-pane-left: 71px;
+}
+
+html[data-wa-focus-stage="2"] #expressions-panel-container {
+  --wa-focus-pane-left: 8px;
+}
+
+html[data-wa-focus-stage] #expressions-panel-container > span > div {
+  box-sizing: border-box !important;
+  left: var(--wa-focus-pane-left) !important;
+  width: min(560px, calc(100% - var(--wa-focus-pane-left) - 8px)) !important;
+  max-height: calc(100% - 84px) !important;
+  overflow: auto !important;
+}
+
+html[data-wa-focus-stage] [data-testid="expressions-panel"],
+html[data-wa-focus-stage] [data-testid="expressions-panel"] * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+#wa-focus-toggle-btn {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  translate: 0 -50%;
+  z-index: 2147483647;
+  width: 22px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 8px 8px 0;
+  background: rgb(32 44 51 / 85%);
+  color: #e9edef;
+  cursor: pointer;
+}
